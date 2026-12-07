@@ -1,0 +1,286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paperpilot:extraction/business_agreement/v1",
+  "x-name": "business_agreement",
+  "x-version": 1,
+  "x-title": {
+    "en": "Business agreement",
+    "ar": "اتفاقية تجارية"
+  },
+  "x-description": {
+    "en": "Parties, term, value, payment, termination, liability and disputes.",
+    "ar": "الأطراف والمدة والقيمة والدفع والإنهاء والمسؤولية والنزاعات."
+  },
+  "x-keywords": [
+    "agreement",
+    "party",
+    "parties",
+    "effective date",
+    "term",
+    "termination",
+    "confidentiality",
+    "liability",
+    "governing law",
+    "اتفاقية",
+    "الطرف الأول",
+    "الطرف الثاني",
+    "السرية",
+    "المسؤولية"
+  ],
+  "x-checks": [
+    "end_after_start"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "agreement_title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Agreement",
+      "description": "Name of the agreement",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Agreement",
+        "ar": "الاتفاقية"
+      },
+      "x-aliases": [
+        "Agreement",
+        "Title",
+        "الاتفاقية",
+        "عنوان الاتفاقية"
+      ],
+      "x-important": true
+    },
+    "party_a": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "First party",
+      "description": "First party",
+      "x-kind": "string",
+      "x-label": {
+        "en": "First party",
+        "ar": "الطرف الأول"
+      },
+      "x-aliases": [
+        "First party",
+        "Party A",
+        "Between",
+        "الطرف الأول"
+      ],
+      "x-important": true
+    },
+    "party_b": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Second party",
+      "description": "Second party",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Second party",
+        "ar": "الطرف الثاني"
+      },
+      "x-aliases": [
+        "Second party",
+        "Party B",
+        "And",
+        "الطرف الثاني"
+      ],
+      "x-important": true
+    },
+    "effective_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "title": "Effective date",
+      "description": "When it takes effect",
+      "x-kind": "date",
+      "x-label": {
+        "en": "Effective date",
+        "ar": "تاريخ السريان"
+      },
+      "x-aliases": [
+        "Effective date",
+        "Commencement date",
+        "Start date",
+        "تاريخ السريان",
+        "تاريخ النفاذ"
+      ],
+      "x-important": true
+    },
+    "end_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "title": "End date",
+      "description": "When it ends, if stated",
+      "x-kind": "date",
+      "x-label": {
+        "en": "End date",
+        "ar": "تاريخ الانتهاء"
+      },
+      "x-aliases": [
+        "End date",
+        "Expiry date",
+        "Term ends",
+        "تاريخ الانتهاء"
+      ]
+    },
+    "contract_value": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "Contract value",
+      "description": "Total value",
+      "x-kind": "number",
+      "x-label": {
+        "en": "Contract value",
+        "ar": "قيمة العقد"
+      },
+      "x-aliases": [
+        "Contract value",
+        "Total value",
+        "Fees",
+        "Consideration",
+        "قيمة العقد",
+        "القيمة الإجمالية"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "description": "ISO 4217 code, e.g. AED, USD",
+      "x-kind": "currency",
+      "x-label": {
+        "en": "Currency",
+        "ar": "العملة"
+      },
+      "x-aliases": [
+        "Currency",
+        "العملة"
+      ]
+    },
+    "payment_terms": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Payment terms",
+      "description": "Payment terms",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Payment terms",
+        "ar": "شروط الدفع"
+      },
+      "x-aliases": [
+        "Payment terms",
+        "Payment",
+        "شروط الدفع"
+      ]
+    },
+    "termination": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Termination",
+      "description": "How it can be terminated (short)",
+      "x-kind": "text",
+      "x-label": {
+        "en": "Termination",
+        "ar": "الإنهاء"
+      },
+      "x-aliases": [
+        "Termination",
+        "الإنهاء"
+      ]
+    },
+    "confidentiality": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Confidentiality",
+      "description": "Confidentiality obligations (short)",
+      "x-kind": "text",
+      "x-label": {
+        "en": "Confidentiality",
+        "ar": "السرية"
+      },
+      "x-aliases": [
+        "Confidentiality",
+        "السرية"
+      ]
+    },
+    "liability_cap": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Liability cap",
+      "description": "Limit of liability as written",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Liability cap",
+        "ar": "حد المسؤولية"
+      },
+      "x-aliases": [
+        "Liability",
+        "Limitation of liability",
+        "حد المسؤولية"
+      ]
+    },
+    "governing_law": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Governing law",
+      "description": "Applicable law",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Governing law",
+        "ar": "القانون الواجب التطبيق"
+      },
+      "x-aliases": [
+        "Governing law",
+        "Applicable law",
+        "القانون الواجب التطبيق"
+      ]
+    },
+    "dispute_resolution": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Disputes",
+      "description": "Courts or arbitration",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Disputes",
+        "ar": "تسوية النزاعات"
+      },
+      "x-aliases": [
+        "Dispute resolution",
+        "Arbitration",
+        "Jurisdiction",
+        "تسوية النزاعات",
+        "التحكيم"
+      ]
+    }
+  }
+}

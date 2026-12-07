@@ -1,0 +1,18 @@
+[
+  {
+    "type": "numeric",
+    "source": "18500",
+    "target": "15,800"
+  },
+  {
+    "type": "meaning",
+    "target": "at any time",
+    "needs_ai": true,
+    "note": "notice requirement dropped"
+  },
+  {
+    "type": "obligation",
+    "source": "لا يجوز",
+    "target": "may disclose"
+  }
+]

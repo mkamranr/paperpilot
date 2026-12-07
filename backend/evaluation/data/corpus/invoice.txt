@@ -1,0 +1,8 @@
+INVOICE INV-2024-117
+Vendor: Gulf Office Supplies LLC
+Date: 12 March 2024
+
+Subtotal: AED 4,047.62
+VAT 5%: AED 202.38
+Total due: AED 4,250.00
+Payment terms: net 30 days.

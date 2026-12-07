@@ -1,0 +1,8 @@
+{"template": "invoice", "fields": {
+ "vendor_name": "مؤسسة الخليج للأدوات المكتبية", "vendor_tax_id": "100987654300003",
+ "customer_name": "شركة النور للاستشارات الهندسية", "invoice_number": "ف-2025-117",
+ "invoice_date": "2025-03-12", "due_date": "2025-04-11", "currency": "AED",
+ "subtotal": 1400, "tax": 70, "total": 1470,
+ "line_items": [
+  {"description": "ورق طباعة A4", "quantity": 20, "unit_price": 25, "total": 500},
+  {"description": "حبر طابعة", "quantity": 5, "unit_price": 180, "total": 900}]}}

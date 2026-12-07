@@ -1,0 +1,14 @@
+[
+  {
+    "category": "NUMERIC_CHANGE",
+    "original": "ثلاثين يوماً",
+    "revised": "خمسة عشر يوماً",
+    "severity": "critical"
+  },
+  {
+    "category": "MODIFIED",
+    "original": "يجوز للموظف العمل عن بعد",
+    "revised": "لا يجوز للموظف العمل عن بعد",
+    "severity": "critical"
+  }
+]

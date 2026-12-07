@@ -1,0 +1,7 @@
+{"template": "rental_agreement", "fields": {
+ "landlord_name": "Mr. Khalid Saeed Al Mansoori", "tenant_name": "Ms. Priya Raman",
+ "property_address": "Apartment 1204, Marina Heights Tower, Dubai Marina, Dubai",
+ "permitted_use": "Residential", "start_date": "2025-06-01", "end_date": "2026-05-31",
+ "annual_rent": 96000, "currency": "AED", "payment_schedule": "Four (4) cheques",
+ "security_deposit": 5000,
+ "termination_notice": "90 days written notice before the end date."}}

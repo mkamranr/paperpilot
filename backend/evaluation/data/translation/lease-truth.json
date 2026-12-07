@@ -1,0 +1,25 @@
+[
+  {
+    "type": "date",
+    "source": "31 ديسمبر 2025",
+    "target": "31 March 2025"
+  },
+  {
+    "type": "obligation",
+    "source": "لا يجوز",
+    "target": "may sublet"
+  },
+  {
+    "type": "omission",
+    "source": "المادة 5"
+  },
+  {
+    "type": "currency",
+    "source": "المادة 6",
+    "target": "USD 5,000"
+  },
+  {
+    "type": "addition",
+    "target": "Article 8"
+  }
+]

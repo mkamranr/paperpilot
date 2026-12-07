@@ -1,0 +1,19 @@
+TAX INVOICE
+Vendor: Gulf Office Supplies L.L.C.
+TRN: 100234567800003
+Bill to: Al Noor Engineering Consultants
+Invoice No: INV-2025-0412
+Invoice date: 03/04/2025
+Due date: 3 May 2025
+Currency: AED
+
+Description | Qty | Unit price | Amount
+Ergonomic office chair | 10 | 450.00 | 4,500.00
+Standing desk 160cm | 4 | 1,250.00 | 5,000.00
+Delivery and installation | 1 | 300.00 | 300.00
+
+Subtotal: 9,800.00
+VAT 5%: 490.00
+Total due: AED 10,290.00
+
+Payment within 30 days by bank transfer.

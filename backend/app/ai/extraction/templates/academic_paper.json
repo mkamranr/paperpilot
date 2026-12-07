@@ -1,0 +1,222 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paperpilot:extraction/academic_paper/v1",
+  "x-name": "academic_paper",
+  "x-version": 1,
+  "x-title": {
+    "en": "Academic paper",
+    "ar": "ورقة بحثية"
+  },
+  "x-description": {
+    "en": "Bibliographic details, question, method, findings and limitations.",
+    "ar": "بيانات النشر وسؤال البحث والمنهجية والنتائج والقيود."
+  },
+  "x-keywords": [
+    "abstract",
+    "introduction",
+    "methodology",
+    "results",
+    "conclusion",
+    "references",
+    "doi",
+    "journal",
+    "ملخص",
+    "المقدمة",
+    "المنهجية",
+    "النتائج",
+    "المراجع"
+  ],
+  "x-checks": [],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Title",
+      "description": "Paper title",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Title",
+        "ar": "العنوان"
+      },
+      "x-aliases": [
+        "Title",
+        "العنوان"
+      ],
+      "x-important": true
+    },
+    "authors": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Authors",
+      "description": "Author names, comma-separated",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Authors",
+        "ar": "المؤلفون"
+      },
+      "x-aliases": [
+        "Authors",
+        "Author",
+        "المؤلفون",
+        "المؤلف"
+      ],
+      "x-important": true
+    },
+    "publication_year": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "title": "Year",
+      "description": "Year of publication",
+      "x-kind": "integer",
+      "x-label": {
+        "en": "Year",
+        "ar": "سنة النشر"
+      },
+      "x-aliases": [
+        "Year",
+        "Published",
+        "سنة النشر"
+      ]
+    },
+    "venue": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Journal / venue",
+      "description": "Journal or conference",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Journal / venue",
+        "ar": "المجلة"
+      },
+      "x-aliases": [
+        "Journal",
+        "Conference",
+        "Venue",
+        "المجلة"
+      ]
+    },
+    "doi": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "DOI",
+      "description": "DOI if present",
+      "x-kind": "string",
+      "x-label": {
+        "en": "DOI",
+        "ar": "المعرف الرقمي"
+      },
+      "x-aliases": [
+        "DOI",
+        "doi"
+      ]
+    },
+    "keywords": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Keywords",
+      "description": "Keywords, comma-separated",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Keywords",
+        "ar": "الكلمات المفتاحية"
+      },
+      "x-aliases": [
+        "Keywords",
+        "Key words",
+        "الكلمات المفتاحية"
+      ]
+    },
+    "research_question": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Research question",
+      "description": "What the paper investigates (short)",
+      "x-kind": "text",
+      "x-label": {
+        "en": "Research question",
+        "ar": "سؤال البحث"
+      },
+      "x-aliases": [
+        "Objective",
+        "Aim",
+        "Research question",
+        "الهدف",
+        "سؤال البحث"
+      ],
+      "x-important": true
+    },
+    "methodology": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Methodology",
+      "description": "How (short)",
+      "x-kind": "text",
+      "x-label": {
+        "en": "Methodology",
+        "ar": "المنهجية"
+      },
+      "x-aliases": [
+        "Method",
+        "Methods",
+        "Methodology",
+        "المنهجية"
+      ]
+    },
+    "key_findings": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Key findings",
+      "description": "Main results (short)",
+      "x-kind": "text",
+      "x-label": {
+        "en": "Key findings",
+        "ar": "أهم النتائج"
+      },
+      "x-aliases": [
+        "Results",
+        "Findings",
+        "Conclusion",
+        "النتائج",
+        "الخلاصة"
+      ],
+      "x-important": true
+    },
+    "limitations": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Limitations",
+      "description": "Stated limitations (short)",
+      "x-kind": "text",
+      "x-label": {
+        "en": "Limitations",
+        "ar": "القيود"
+      },
+      "x-aliases": [
+        "Limitations",
+        "القيود"
+      ]
+    }
+  }
+}

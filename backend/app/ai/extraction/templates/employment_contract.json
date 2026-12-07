@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paperpilot:extraction/employment_contract/v1",
+  "x-name": "employment_contract",
+  "x-version": 1,
+  "x-title": {
+    "en": "Employment contract",
+    "ar": "عقد عمل"
+  },
+  "x-description": {
+    "en": "Parties, role, dates, pay, probation, leave and notice.",
+    "ar": "الطرفان والوظيفة والتواريخ والراتب والتجربة والإجازة والإشعار."
+  },
+  "x-keywords": [
+    "employment",
+    "employee",
+    "employer",
+    "salary",
+    "probation",
+    "job title",
+    "annual leave",
+    "عقد عمل",
+    "الموظف",
+    "صاحب العمل",
+    "الراتب",
+    "فترة التجربة"
+  ],
+  "x-checks": [
+    "end_after_start"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "employer_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Employer",
+      "description": "Employing company",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Employer",
+        "ar": "صاحب العمل"
+      },
+      "x-aliases": [
+        "Employer",
+        "Company",
+        "صاحب العمل",
+        "الشركة"
+      ],
+      "x-important": true
+    },
+    "employee_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Employee",
+      "description": "Employee",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Employee",
+        "ar": "الموظف"
+      },
+      "x-aliases": [
+        "Employee",
+        "Employee name",
+        "الموظف",
+        "اسم الموظف"
+      ],
+      "x-important": true
+    },
+    "job_title": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Job title",
+      "description": "Role",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Job title",
+        "ar": "المسمى الوظيفي"
+      },
+      "x-aliases": [
+        "Job title",
+        "Position",
+        "Designation",
+        "المسمى الوظيفي",
+        "الوظيفة"
+      ]
+    },
+    "start_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "title": "Start date",
+      "description": "First day of employment",
+      "x-kind": "date",
+      "x-label": {
+        "en": "Start date",
+        "ar": "تاريخ المباشرة"
+      },
+      "x-aliases": [
+        "Start date",
+        "Commencement date",
+        "Joining date",
+        "تاريخ المباشرة",
+        "تاريخ البدء"
+      ],
+      "x-important": true
+    },
+    "end_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "title": "End date",
+      "description": "End of a fixed term, if any",
+      "x-kind": "date",
+      "x-label": {
+        "en": "End date",
+        "ar": "تاريخ الانتهاء"
+      },
+      "x-aliases": [
+        "End date",
+        "Expiry date",
+        "تاريخ الانتهاء"
+      ]
+    },
+    "contract_type": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Contract type",
+      "description": "e.g. limited, unlimited, full-time",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Contract type",
+        "ar": "نوع العقد"
+      },
+      "x-aliases": [
+        "Contract type",
+        "Term",
+        "نوع العقد"
+      ]
+    },
+    "basic_salary": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "Monthly basic salary",
+      "description": "Monthly basic salary amount",
+      "x-kind": "number",
+      "x-label": {
+        "en": "Monthly basic salary",
+        "ar": "الراتب الأساسي الشهري"
+      },
+      "x-aliases": [
+        "Basic salary",
+        "Monthly salary",
+        "Salary",
+        "الراتب الأساسي",
+        "الراتب"
+      ],
+      "x-important": true
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "description": "ISO 4217 code, e.g. AED, USD",
+      "x-kind": "currency",
+      "x-label": {
+        "en": "Currency",
+        "ar": "العملة"
+      },
+      "x-aliases": [
+        "Currency",
+        "العملة"
+      ]
+    },
+    "probation_period": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Probation period",
+      "description": "Length of probation as written",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Probation period",
+        "ar": "فترة التجربة"
+      },
+      "x-aliases": [
+        "Probation",
+        "Probation period",
+        "فترة التجربة"
+      ]
+    },
+    "working_hours": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Working hours",
+      "description": "Working hours as written",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Working hours",
+        "ar": "ساعات العمل"
+      },
+      "x-aliases": [
+        "Working hours",
+        "Hours of work",
+        "ساعات العمل"
+      ]
+    },
+    "annual_leave": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Annual leave",
+      "description": "Annual leave entitlement as written",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Annual leave",
+        "ar": "الإجازة السنوية"
+      },
+      "x-aliases": [
+        "Annual leave",
+        "Leave",
+        "الإجازة السنوية"
+      ]
+    },
+    "notice_period": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Notice period",
+      "description": "Termination notice as written",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Notice period",
+        "ar": "مدة الإشعار"
+      },
+      "x-aliases": [
+        "Notice period",
+        "Notice",
+        "مدة الإشعار",
+        "الإشعار"
+      ]
+    },
+    "governing_law": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Governing law",
+      "description": "Applicable law",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Governing law",
+        "ar": "القانون الواجب التطبيق"
+      },
+      "x-aliases": [
+        "Governing law",
+        "القانون الواجب التطبيق",
+        "القانون المطبق"
+      ]
+    }
+  }
+}

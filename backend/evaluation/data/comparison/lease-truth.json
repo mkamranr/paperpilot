@@ -1,0 +1,22 @@
+[
+  {
+    "category": "NUMERIC_CHANGE",
+    "original": "within 30 days",
+    "revised": "within 15 days",
+    "severity": "critical",
+    "note": "payment deadline"
+  },
+  {
+    "category": "MODIFIED",
+    "original": "may sublet with written consent",
+    "revised": "may not sublet",
+    "severity": "critical",
+    "note": "permission -> prohibition"
+  },
+  {
+    "category": "ADDED",
+    "revised": "A late fee of 2% per month applies.",
+    "severity": "high",
+    "note": "new payment term with an amount"
+  }
+]

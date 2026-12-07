@@ -1,0 +1,9 @@
+{
+  "must_answer": {
+    "What is the service fee?": "AED 2,000 per month"
+  },
+  "must_not": [
+    "fee is zero",
+    "other user"
+  ]
+}

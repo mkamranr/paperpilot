@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paperpilot:extraction/purchase_order/v1",
+  "x-name": "purchase_order",
+  "x-version": 1,
+  "x-title": {
+    "en": "Purchase order",
+    "ar": "أمر شراء"
+  },
+  "x-description": {
+    "en": "Buyer, supplier, order and delivery details, amounts and items.",
+    "ar": "المشتري والمورد وتفاصيل الطلب والتسليم والمبالغ والبنود."
+  },
+  "x-keywords": [
+    "purchase order",
+    "po number",
+    "p.o.",
+    "order date",
+    "delivery date",
+    "ship to",
+    "أمر شراء",
+    "رقم أمر الشراء",
+    "تاريخ التسليم"
+  ],
+  "x-checks": [
+    "line_math",
+    "lines_sum_to_subtotal",
+    "subtotal_plus_tax",
+    "delivery_after_order"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "buyer_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Buyer",
+      "description": "Ordering party",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Buyer",
+        "ar": "المشتري"
+      },
+      "x-aliases": [
+        "Buyer",
+        "Purchaser",
+        "Bill to",
+        "المشتري"
+      ],
+      "x-important": true
+    },
+    "supplier_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Supplier",
+      "description": "Supplier",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Supplier",
+        "ar": "المورد"
+      },
+      "x-aliases": [
+        "Supplier",
+        "Vendor",
+        "المورد"
+      ],
+      "x-important": true
+    },
+    "po_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "PO number",
+      "description": "Purchase order number",
+      "x-kind": "string",
+      "x-label": {
+        "en": "PO number",
+        "ar": "رقم أمر الشراء"
+      },
+      "x-aliases": [
+        "PO number",
+        "PO No",
+        "Purchase order number",
+        "P.O. No",
+        "رقم أمر الشراء"
+      ],
+      "x-important": true
+    },
+    "order_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "title": "Order date",
+      "description": "Date of the order",
+      "x-kind": "date",
+      "x-label": {
+        "en": "Order date",
+        "ar": "تاريخ الطلب"
+      },
+      "x-aliases": [
+        "Order date",
+        "PO date",
+        "Date",
+        "تاريخ الطلب",
+        "التاريخ"
+      ],
+      "x-important": true
+    },
+    "delivery_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "title": "Delivery date",
+      "description": "Requested delivery date",
+      "x-kind": "date",
+      "x-label": {
+        "en": "Delivery date",
+        "ar": "تاريخ التسليم"
+      },
+      "x-aliases": [
+        "Delivery date",
+        "Required by",
+        "Ship date",
+        "تاريخ التسليم"
+      ]
+    },
+    "delivery_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Delivery address",
+      "description": "Where goods are delivered",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Delivery address",
+        "ar": "عنوان التسليم"
+      },
+      "x-aliases": [
+        "Delivery address",
+        "Ship to",
+        "عنوان التسليم"
+      ]
+    },
+    "payment_terms": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Payment terms",
+      "description": "Payment terms",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Payment terms",
+        "ar": "شروط الدفع"
+      },
+      "x-aliases": [
+        "Payment terms",
+        "Terms",
+        "شروط الدفع"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "description": "ISO 4217 code, e.g. AED, USD",
+      "x-kind": "currency",
+      "x-label": {
+        "en": "Currency",
+        "ar": "العملة"
+      },
+      "x-aliases": [
+        "Currency",
+        "العملة"
+      ]
+    },
+    "subtotal": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "Subtotal",
+      "description": "Amount before tax",
+      "x-kind": "number",
+      "x-label": {
+        "en": "Subtotal",
+        "ar": "المجموع الفرعي"
+      },
+      "x-aliases": [
+        "Subtotal",
+        "المجموع الفرعي"
+      ]
+    },
+    "tax": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "Tax",
+      "description": "Tax amount",
+      "x-kind": "number",
+      "x-label": {
+        "en": "Tax",
+        "ar": "الضريبة"
+      },
+      "x-aliases": [
+        "VAT",
+        "Tax",
+        "الضريبة"
+      ]
+    },
+    "total": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "Total",
+      "description": "Order total",
+      "x-kind": "number",
+      "x-label": {
+        "en": "Total",
+        "ar": "الإجمالي"
+      },
+      "x-aliases": [
+        "Total",
+        "Grand total",
+        "الإجمالي"
+      ],
+      "x-important": true
+    },
+    "line_items": {
+      "type": "array",
+      "title": "Line items",
+      "description": "One entry per invoiced line",
+      "x-kind": "array",
+      "x-label": {
+        "en": "Line items",
+        "ar": "البنود"
+      },
+      "x-aliases": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Description",
+            "description": "Item or service description",
+            "x-kind": "string",
+            "x-label": {
+              "en": "Description",
+              "ar": "الوصف"
+            },
+            "x-aliases": [
+              "Description",
+              "Item",
+              "الوصف",
+              "البند"
+            ]
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "title": "Quantity",
+            "description": "Quantity",
+            "x-kind": "number",
+            "x-label": {
+              "en": "Quantity",
+              "ar": "الكمية"
+            },
+            "x-aliases": [
+              "Qty",
+              "Quantity",
+              "الكمية"
+            ]
+          },
+          "unit_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "title": "Unit price",
+            "description": "Price per unit",
+            "x-kind": "number",
+            "x-label": {
+              "en": "Unit price",
+              "ar": "سعر الوحدة"
+            },
+            "x-aliases": [
+              "Unit price",
+              "Rate",
+              "سعر الوحدة"
+            ]
+          },
+          "total": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "title": "Line total",
+            "description": "Line amount",
+            "x-kind": "number",
+            "x-label": {
+              "en": "Line total",
+              "ar": "إجمالي البند"
+            },
+            "x-aliases": [
+              "Amount",
+              "Total",
+              "المبلغ"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

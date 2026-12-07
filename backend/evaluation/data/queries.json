@@ -1,0 +1,74 @@
+[
+  {
+    "q": "What is the monthly salary?",
+    "doc": "employment.pdf",
+    "page": 1
+  },
+  {
+    "q": "How long is the probation period?",
+    "doc": "employment.pdf",
+    "page": 2
+  },
+  {
+    "q": "notice period when resigning during probation",
+    "doc": "employment.pdf",
+    "page": 3
+  },
+  {
+    "q": "annual leave entitlement days",
+    "doc": "employment.pdf",
+    "page": 2
+  },
+  {
+    "q": "How is the rent paid?",
+    "doc": "lease.pdf",
+    "page": 1
+  },
+  {
+    "q": "Who pays for major maintenance?",
+    "doc": "lease.pdf",
+    "page": 2
+  },
+  {
+    "q": "security deposit amount",
+    "doc": "lease.pdf",
+    "page": 2
+  },
+  {
+    "q": "VAT amount on the invoice",
+    "doc": "invoice.txt",
+    "page": 1
+  },
+  {
+    "q": "Which vendor issued invoice INV-2024-117?",
+    "doc": "invoice.txt",
+    "page": 1
+  },
+  {
+    "q": "payment terms",
+    "doc": "invoice.txt",
+    "page": 1
+  },
+  {
+    "q": "مدة الإجازة السنوية",
+    "doc": "policy-ar.txt",
+    "page": 1
+  },
+  {
+    "q": "متى يجب تقديم الشهادة الطبية",
+    "doc": "policy-ar.txt",
+    "page": 1
+  },
+  {
+    "q": "sick leave medical certificate",
+    "doc": "policy-ar.txt",
+    "page": 1,
+    "note": "cross-lingual: needs a multilingual model; lexical baselines miss it"
+  },
+  {
+    "q": "راتب الموظف الشهري",
+    "doc": "employment.pdf",
+    "page": 1,
+    "note": "cross-lingual"
+  }
+]

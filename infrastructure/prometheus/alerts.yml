@@ -1,0 +1,50 @@
+groups:
+  - name: paperpilot
+    rules:
+      - alert: PaperPilotApiDown
+        expr: up{job="paperpilot-backend"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "API is not answering /metrics"}
+      - alert: PaperPilotHighErrorRate
+        expr: >
+          sum(rate(paperpilot_http_requests_total{status=~"5.."}[5m]))
+          / clamp_min(sum(rate(paperpilot_http_requests_total[5m])), 0.001) > 0.05
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "More than 5% of API requests fail with 5xx"}
+      - alert: PaperPilotSlowApi
+        expr: >
+          histogram_quantile(0.95, sum by (le) (rate(
+          paperpilot_http_request_duration_seconds_bucket{route!~".*/messages.*|.*/export"}[10m])))
+          > 2
+        for: 15m
+        labels: {severity: warning}
+        annotations: {summary: "p95 latency of non-AI API routes above 2 s"}
+      - alert: PaperPilotQueueBacklog
+        expr: max(paperpilot_queue_depth) > 100
+        for: 15m
+        labels: {severity: warning}
+        annotations: {summary: "A worker queue has more than 100 waiting jobs"}
+      - alert: PaperPilotJobsFailing
+        expr: sum(paperpilot_job_failures_last_hour) > 5
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "More than 5 jobs failed in the last hour (see Administration → Jobs)"}
+      - alert: PaperPilotDeadJobs
+        expr: sum(paperpilot_jobs{status="dead"}) > 0
+        for: 30m
+        labels: {severity: info}
+        annotations: {summary: "Jobs gave up after all retries; retry them from Administration"}
+      - alert: PaperPilotLlmErrors
+        expr: increase(paperpilot_llm_errors_total[15m]) > 3
+        labels: {severity: warning}
+        annotations: {summary: "The LLM is failing; answers fall back or error"}
+      - alert: PaperPilotMalwareFound
+        expr: increase(paperpilot_malware_scans_total{result="infected"}[1h]) > 0
+        labels: {severity: info}
+        annotations: {summary: "An upload was rejected as malware (audit log has details)"}
+      - alert: PaperPilotScannerErrors
+        expr: increase(paperpilot_malware_scans_total{result="error"}[15m]) > 0
+        labels: {severity: warning}
+        annotations: {summary: "The malware scanner is unreachable; uploads may be refused"}

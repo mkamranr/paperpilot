@@ -1,0 +1,275 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paperpilot:extraction/rental_agreement/v1",
+  "x-name": "rental_agreement",
+  "x-version": 1,
+  "x-title": {
+    "en": "Rental agreement",
+    "ar": "عقد إيجار"
+  },
+  "x-description": {
+    "en": "Landlord, tenant, property, term, rent, deposit and notice.",
+    "ar": "المؤجر والمستأجر والعقار والمدة والإيجار والتأمين والإشعار."
+  },
+  "x-keywords": [
+    "lease",
+    "tenancy",
+    "landlord",
+    "tenant",
+    "rent",
+    "premises",
+    "security deposit",
+    "عقد إيجار",
+    "المؤجر",
+    "المستأجر",
+    "الإيجار",
+    "العقار",
+    "التأمين"
+  ],
+  "x-checks": [
+    "end_after_start"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "landlord_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Landlord",
+      "description": "Landlord",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Landlord",
+        "ar": "المؤجر"
+      },
+      "x-aliases": [
+        "Landlord",
+        "Lessor",
+        "Owner",
+        "المؤجر",
+        "المالك"
+      ],
+      "x-important": true
+    },
+    "tenant_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Tenant",
+      "description": "Tenant",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Tenant",
+        "ar": "المستأجر"
+      },
+      "x-aliases": [
+        "Tenant",
+        "Lessee",
+        "المستأجر"
+      ],
+      "x-important": true
+    },
+    "property_address": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Property",
+      "description": "Rented property",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Property",
+        "ar": "العقار"
+      },
+      "x-aliases": [
+        "Property",
+        "Premises",
+        "Property address",
+        "Address",
+        "العقار",
+        "عنوان العقار"
+      ],
+      "x-important": true
+    },
+    "start_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "title": "Start date",
+      "description": "Start of the lease",
+      "x-kind": "date",
+      "x-label": {
+        "en": "Start date",
+        "ar": "تاريخ البدء"
+      },
+      "x-aliases": [
+        "Start date",
+        "Commencement date",
+        "Lease start",
+        "تاريخ البدء",
+        "تاريخ بداية العقد"
+      ],
+      "x-important": true
+    },
+    "end_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "title": "End date",
+      "description": "End of the lease",
+      "x-kind": "date",
+      "x-label": {
+        "en": "End date",
+        "ar": "تاريخ الانتهاء"
+      },
+      "x-aliases": [
+        "End date",
+        "Expiry date",
+        "Lease end",
+        "تاريخ الانتهاء",
+        "تاريخ نهاية العقد"
+      ]
+    },
+    "annual_rent": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "Annual rent",
+      "description": "Rent per year (convert only if the document states it)",
+      "x-kind": "number",
+      "x-label": {
+        "en": "Annual rent",
+        "ar": "الإيجار السنوي"
+      },
+      "x-aliases": [
+        "Annual rent",
+        "Rent",
+        "Yearly rent",
+        "الإيجار السنوي",
+        "قيمة الإيجار"
+      ],
+      "x-important": true
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "description": "ISO 4217 code, e.g. AED, USD",
+      "x-kind": "currency",
+      "x-label": {
+        "en": "Currency",
+        "ar": "العملة"
+      },
+      "x-aliases": [
+        "Currency",
+        "العملة"
+      ]
+    },
+    "payment_schedule": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Payment schedule",
+      "description": "How rent is paid",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Payment schedule",
+        "ar": "طريقة الدفع"
+      },
+      "x-aliases": [
+        "Payment",
+        "Payment schedule",
+        "Number of cheques",
+        "طريقة الدفع",
+        "عدد الشيكات"
+      ]
+    },
+    "security_deposit": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "Security deposit",
+      "description": "Deposit amount",
+      "x-kind": "number",
+      "x-label": {
+        "en": "Security deposit",
+        "ar": "مبلغ التأمين"
+      },
+      "x-aliases": [
+        "Security deposit",
+        "Deposit",
+        "مبلغ التأمين",
+        "التأمين"
+      ]
+    },
+    "permitted_use": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Permitted use",
+      "description": "Residential, commercial…",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Permitted use",
+        "ar": "الغرض من الاستخدام"
+      },
+      "x-aliases": [
+        "Permitted use",
+        "Use",
+        "Purpose",
+        "الغرض من الاستخدام",
+        "الاستعمال"
+      ]
+    },
+    "renewal_terms": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Renewal",
+      "description": "Renewal terms",
+      "x-kind": "text",
+      "x-label": {
+        "en": "Renewal",
+        "ar": "التجديد"
+      },
+      "x-aliases": [
+        "Renewal",
+        "التجديد"
+      ]
+    },
+    "termination_notice": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Termination notice",
+      "description": "Notice required to end the lease",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Termination notice",
+        "ar": "إشعار الإنهاء"
+      },
+      "x-aliases": [
+        "Notice",
+        "Termination notice",
+        "إشعار الإنهاء",
+        "الإشعار"
+      ]
+    }
+  }
+}

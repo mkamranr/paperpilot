@@ -1,0 +1,340 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "paperpilot:extraction/invoice/v1",
+  "x-name": "invoice",
+  "x-version": 1,
+  "x-title": {
+    "en": "Invoice",
+    "ar": "فاتورة"
+  },
+  "x-description": {
+    "en": "Vendor, numbers, dates, amounts and line items of an invoice.",
+    "ar": "المورد والأرقام والتواريخ والمبالغ وبنود الفاتورة."
+  },
+  "x-keywords": [
+    "invoice",
+    "tax invoice",
+    "invoice no",
+    "bill to",
+    "subtotal",
+    "vat",
+    "amount due",
+    "due date",
+    "فاتورة",
+    "فاتورة ضريبية",
+    "رقم الفاتورة",
+    "المجموع الفرعي",
+    "ضريبة القيمة المضافة",
+    "الإجمالي"
+  ],
+  "x-checks": [
+    "line_math",
+    "lines_sum_to_subtotal",
+    "subtotal_plus_tax",
+    "due_after_issue"
+  ],
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "vendor_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Vendor",
+      "description": "Company issuing the invoice",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Vendor",
+        "ar": "المورد"
+      },
+      "x-aliases": [
+        "Vendor",
+        "Seller",
+        "Supplier",
+        "From",
+        "المورد",
+        "البائع"
+      ],
+      "x-important": true
+    },
+    "vendor_tax_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Vendor tax number (TRN)",
+      "description": "Seller's tax registration number",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Vendor tax number (TRN)",
+        "ar": "الرقم الضريبي للمورد"
+      },
+      "x-aliases": [
+        "TRN",
+        "Tax registration number",
+        "VAT number",
+        "Tax ID",
+        "الرقم الضريبي",
+        "رقم التسجيل الضريبي"
+      ]
+    },
+    "customer_name": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Customer",
+      "description": "Billed party",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Customer",
+        "ar": "العميل"
+      },
+      "x-aliases": [
+        "Bill to",
+        "Customer",
+        "Client",
+        "Buyer",
+        "العميل",
+        "المشتري",
+        "فاتورة إلى"
+      ]
+    },
+    "invoice_number": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Invoice number",
+      "description": "Invoice identifier",
+      "x-kind": "string",
+      "x-label": {
+        "en": "Invoice number",
+        "ar": "رقم الفاتورة"
+      },
+      "x-aliases": [
+        "Invoice number",
+        "Invoice No",
+        "Invoice #",
+        "Invoice no.",
+        "رقم الفاتورة"
+      ],
+      "x-important": true
+    },
+    "invoice_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "title": "Invoice date",
+      "description": "Date of issue",
+      "x-kind": "date",
+      "x-label": {
+        "en": "Invoice date",
+        "ar": "تاريخ الفاتورة"
+      },
+      "x-aliases": [
+        "Invoice date",
+        "Date of issue",
+        "Issue date",
+        "Date",
+        "تاريخ الفاتورة",
+        "تاريخ الإصدار",
+        "التاريخ"
+      ],
+      "x-important": true
+    },
+    "due_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date",
+      "title": "Due date",
+      "description": "Payment due date",
+      "x-kind": "date",
+      "x-label": {
+        "en": "Due date",
+        "ar": "تاريخ الاستحقاق"
+      },
+      "x-aliases": [
+        "Due date",
+        "Payment due",
+        "تاريخ الاستحقاق"
+      ]
+    },
+    "currency": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[A-Z]{3}$",
+      "title": "Currency",
+      "description": "ISO 4217 code, e.g. AED, USD",
+      "x-kind": "currency",
+      "x-label": {
+        "en": "Currency",
+        "ar": "العملة"
+      },
+      "x-aliases": [
+        "Currency",
+        "العملة"
+      ]
+    },
+    "subtotal": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "Subtotal",
+      "description": "Amount before tax",
+      "x-kind": "number",
+      "x-label": {
+        "en": "Subtotal",
+        "ar": "المجموع الفرعي"
+      },
+      "x-aliases": [
+        "Subtotal",
+        "Sub-total",
+        "Net amount",
+        "المجموع الفرعي",
+        "المبلغ قبل الضريبة"
+      ]
+    },
+    "tax": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "Tax",
+      "description": "Tax amount",
+      "x-kind": "number",
+      "x-label": {
+        "en": "Tax",
+        "ar": "الضريبة"
+      },
+      "x-aliases": [
+        "VAT",
+        "Tax",
+        "VAT 5%",
+        "ضريبة القيمة المضافة",
+        "الضريبة"
+      ]
+    },
+    "total": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "title": "Total",
+      "description": "Total amount payable",
+      "x-kind": "number",
+      "x-label": {
+        "en": "Total",
+        "ar": "الإجمالي"
+      },
+      "x-aliases": [
+        "Total",
+        "Total due",
+        "Amount due",
+        "Grand total",
+        "الإجمالي",
+        "المبلغ المستحق",
+        "المجموع"
+      ],
+      "x-important": true
+    },
+    "line_items": {
+      "type": "array",
+      "title": "Line items",
+      "description": "One entry per invoiced line",
+      "x-kind": "array",
+      "x-label": {
+        "en": "Line items",
+        "ar": "البنود"
+      },
+      "x-aliases": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "title": "Description",
+            "description": "Item or service description",
+            "x-kind": "string",
+            "x-label": {
+              "en": "Description",
+              "ar": "الوصف"
+            },
+            "x-aliases": [
+              "Description",
+              "Item",
+              "الوصف",
+              "البند"
+            ]
+          },
+          "quantity": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "title": "Quantity",
+            "description": "Quantity",
+            "x-kind": "number",
+            "x-label": {
+              "en": "Quantity",
+              "ar": "الكمية"
+            },
+            "x-aliases": [
+              "Qty",
+              "Quantity",
+              "الكمية"
+            ]
+          },
+          "unit_price": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "title": "Unit price",
+            "description": "Price per unit",
+            "x-kind": "number",
+            "x-label": {
+              "en": "Unit price",
+              "ar": "سعر الوحدة"
+            },
+            "x-aliases": [
+              "Unit price",
+              "Rate",
+              "سعر الوحدة"
+            ]
+          },
+          "total": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "title": "Line total",
+            "description": "Line amount",
+            "x-kind": "number",
+            "x-label": {
+              "en": "Line total",
+              "ar": "إجمالي البند"
+            },
+            "x-aliases": [
+              "Amount",
+              "Total",
+              "المبلغ"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

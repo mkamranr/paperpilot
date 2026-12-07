@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.sh text eol=lf
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+backend/evaluation/data/** linguist-vendored
+samples/*.pdf linguist-vendored
