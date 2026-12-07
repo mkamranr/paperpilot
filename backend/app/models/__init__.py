@@ -10,8 +10,8 @@ from app.models.chat import (
     MessageFeedback,
 )
 from app.models.comparison import Comparison, ComparisonDifference
-from app.models.extraction import Extraction
 from app.models.document import Document, DocumentChunk, DocumentPage, ProcessingJob, UsageEvent
+from app.models.extraction import Extraction
 from app.models.organization import Organization, OrganizationMember
 from app.models.settings import SystemSetting, UserQuota
 from app.models.user import User
