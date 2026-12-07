@@ -40,6 +40,14 @@ ml = ["docling>=2.50", "FlagEmbedding>=1.3", "pypdfium2>=4.30"]
 paddle = ["paddleocr>=3.0", "paddlepaddle>=3.0"]
 dev = ["reportlab>=4.0", "moto[s3]>=5.0", "pypdfium2>=4.30", "pytest>=8", "pytest-asyncio>=0.23", "httpx>=0.27", "ruff>=0.5", "mypy>=1.10"]
 
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+# Only the application package is installable; migrations/ and evaluation/ run from the source tree.
+include = ["app*"]
+
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
