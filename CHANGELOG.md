@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [0.8.0] — 2026-11-30
 
-First public pre-release: the complete MVP (milestones 1–8, see [docs/milestones.md](docs/milestones.md)).
+First public pre-release.
 
 ### Added
 - Accounts and security: registration, sign-in, rotating refresh tokens with reuse detection,
