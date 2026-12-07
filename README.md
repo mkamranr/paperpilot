@@ -8,7 +8,7 @@
 Ask questions with page-level citations, compare contract versions, verify translations and
 extract structured data — on your own servers, with no external AI service.
 
-[![CI](https://github.com/OWNER/paperpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/paperpilot/actions/workflows/ci.yml)
+[![CI](https://github.com/mkamranr/paperpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/mkamranr/paperpilot/actions/workflows/ci.yml)
 [![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 ![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![React 19](https://img.shields.io/badge/react-19-61DAFB?logo=react&logoColor=black)
@@ -97,7 +97,7 @@ in natural language, with the same citation checks. Regenerate them with
 (16 GB recommended) · ~15 GB disk for images and models.
 
 ```bash
-git clone https://github.com/OWNER/paperpilot.git && cd paperpilot
+git clone https://github.com/mkamranr/paperpilot.git && cd paperpilot
 cp .env.example .env                 # replace every "change-me" (e.g. openssl rand -base64 48)
 scripts/download-models.sh           # once: embeddings, reranker, layout models (~5 GB)
 

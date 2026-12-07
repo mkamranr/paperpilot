@@ -28,4 +28,4 @@ First public pre-release: the complete MVP (milestones 1–8, see [docs/mileston
   offline bundle, load test, OWASP ASVS L2 review, tenant-isolation tests on every endpoint.
 - English and Arabic interface with full right-to-left support; sample documents.
 
-[0.8.0]: https://github.com/OWNER/paperpilot/releases/tag/v0.8.0
+[0.8.0]: https://github.com/mkamranr/paperpilot/releases/tag/v0.8.0
